@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Đề Thi Thử &amp; Ôn Tự Luận Bài Tập Định Hướng — PH1120 HUST</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="cheatsheet.css" />
+  <style>
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .exam-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+    .exam-card h3 { margin: 0; font-size: 1.06rem; font-weight: 700; }
+    .exam-card p { margin: 0; font-size: 0.87rem; color: var(--text-muted); line-height: 1.55; }
+    .exam-card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .exam-best { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .timer-pill.urgent {
+      background: var(--wrong-bg);
+      border-color: var(--wrong);
+      color: var(--wrong);
+    }
+
+    .constants-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .essay-section {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .essay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .essay-card.is-mastered {
+      border-left-color: var(--correct);
+    }
+    .essay-card h3 { margin: 0 0 10px; font-size: 1.04rem; }
+    .essay-prompt { display: flex; flex-direction: column; gap: 7px; font-size: 0.94rem; line-height: 1.62; }
+    .essay-hint {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--note-bg);
+      border: 1px solid var(--note-border);
+      color: var(--note-text);
+      font-size: 0.88rem;
+      line-height: 1.58;
+    }
+    .essay-sol {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-border);
+      font-size: 0.9rem;
+      line-height: 1.62;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ge-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ge-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ge-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .master-btn {
+      margin-left: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .master-btn.active {
+      background: var(--correct-bg);
+      border-color: var(--correct);
+      color: var(--correct);
+    }
+
+    .ge-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ge-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 75 Guided Exercises Catalog */
+    .catalog-chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .catalog-chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .catalog-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .cat-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      transition: transform 0.1s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .cat-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-item.is-hot {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+    .cat-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cat-code {
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--primary);
+    }
+    .cat-exam-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .exam-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .exam-q-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 84px;
+    }
+    .exam-q-item.is-correct { border-left: 4px solid var(--correct); }
+    .exam-q-item.is-wrong { border-left: 4px solid var(--wrong); }
+
+    .exam-sol-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+
+    .exam-result-banner {
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface) 65%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .exam-score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .exam-active-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .exam-active-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" style="text-decoration:none">
+        <span class="brand-logo" aria-hidden="true">VL2</span>
+        <span class="brand-text">
+          <strong>Đề Thi &amp; Tự Luận Định Hướng</strong>
+          <small>6 Đề (20232, 20241, 2025.1, Mở rộng) • 75 BT Định hướng</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <span id="exam-timer" class="timer-pill hidden">⏱ 30:00</span>
+        <a href="theory.html" class="btn btn-outline btn-sm nav-link-btn">25 Lý thuyết</a>
+        <a href="cheatsheet.html" class="btn btn-outline btn-sm nav-link-btn">Sổ tay</a>
+        <a href="index.html" class="btn btn-ghost btn-sm nav-link-btn">110 câu TN</a>
+        <button id="btn-theme" class="icon-btn" title="Đổi giao diện sáng / tối" aria-label="Đổi giao diện">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HUB VIEW -->
+  <main id="exam-home" class="container">
+    <section class="hero" style="grid-template-columns:1fr;margin-bottom:18px">
+      <div class="hero-copy">
+        <span class="hero-badge">Đề mẫu 2025.1 • Cuối kỳ 20241 • Cuối kỳ 20232 • Trọn bộ 75 BT Định hướng TS. Đỗ Phúc Hải</span>
+        <h1>Luyện Đề &amp; 75 Bài Tự Luận Định Hướng <span>PH1120</span></h1>
+        <p>Đầy đủ <strong>6 bộ đề thi thử</strong> (giữa kỳ 2025.1, cuối kỳ 20241, cuối kỳ 20232, 2 đề mở rộng), <strong>trọn bộ 75/75 bài tập tự luận định hướng gốc</strong> từ 5 bộ slide các chương kèm gợi ý &amp; lời giải chi tiết, cùng <strong>12 bài tự luận tổng hợp</strong> chuẩn cấu trúc thi cuối kỳ.</p>
+      </div>
+    </section>
+
+    <!-- Hub Navigation Tabs -->
+    <nav class="cs-tabs" role="tablist" aria-label="Chế độ luyện tập">
+      <button class="cs-tab active" data-hub-tab="exams" role="tab">1. Bộ 6 Đề Thi Thử (91 TN + 10 TL)</button>
+      <button class="cs-tab" data-hub-tab="all75" role="tab">2. Đủ 75 Bài Tự Luận Định Hướng (Slide)</button>
+      <button class="cs-tab" data-hub-tab="essays" role="tab">3. 12 Đề Tự Luận Ghép Ý (Form CK)</button>
+      <button class="cs-tab" data-hub-tab="catalog" role="tab">4. Bản Đồ 75 Bài &amp; Ma Trận Đề</button>
+    </nav>
+
+    <!-- TAB 1: 6 MOCK EXAMS -->
+    <section id="hub-tab-exams">
+      <div class="settings-bar">
+        <label class="toggle-pill">
+          <input type="checkbox" id="ex-instant" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Hiện đáp án ngay khi chọn (luyện tập)</span>
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="ex-timer" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Bật đồng hồ đếm ngược</span>
+        </label>
+        <label class="toggle-pill">
+          <input type="checkbox" id="ex-shuffle" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Đảo câu &amp; đáp án</span>
+        </label>
+      </div>
+
+      <div id="exam-grid" class="exam-grid"></div>
+    </section>
+
+    <!-- TAB 2: ALL 75 ORIGINAL GUIDED EXERCISES -->
+    <section id="hub-tab-all75" class="hidden">
+      <div class="settings-bar" style="margin-bottom:12px">
+        <div class="cs-search-wrap" style="flex:1 1 260px;min-width:220px">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="g75-search" type="search" placeholder="Tìm mã bài hoặc từ khoá (VD: 4.10, lục giác, đinh ốc, điện kế, loga...)" autocomplete="off" />
+        </div>
+
+        <div class="ge-filters" id="g75-status-filters">
+          <button class="filter-chip active" data-g75-status="all">Mọi trạng thái</button>
+          <button class="filter-chip" data-g75-status="hot">🔥 Đã ra thi thật</button>
+          <button class="filter-chip" data-g75-status="todo">Chưa nắm vững</button>
+          <button class="filter-chip" data-g75-status="done">✓ Đã nắm vững</button>
+        </div>
+
+        <span style="font-size:0.84rem;font-weight:700;color:var(--correct)" id="g75-mastered-stat">Đã nắm vững: 0/75</span>
+        <button type="button" id="btn-g75-toggle-all" class="btn btn-outline btn-sm">Hiện tất cả lời giải</button>
+      </div>
+
+      <div class="ge-toolbar" style="margin-bottom:14px">
+        <div class="ge-filters" id="g75-ch-filters">
+          <button class="filter-chip active" data-g75-ch="all">Tất cả (75)</button>
+          <button class="filter-chip" data-g75-ch="1">Ch.1 Điện trường (19)</button>
+          <button class="filter-chip" data-g75-ch="2">Ch.2 Vật dẫn (6)</button>
+          <button class="filter-chip" data-g75-ch="3">Ch.3 Điện môi (5)</button>
+          <button class="filter-chip" data-g75-ch="4">Ch.4 Từ trường (20)</button>
+          <button class="filter-chip" data-g75-ch="5">Ch.5 Cảm ứng (12)</button>
+          <button class="filter-chip" data-g75-ch="7810">Ch.7, 8, 10 Maxwell–RLC–Sóng (13)</button>
+        </div>
+        <span style="font-size:0.82rem;color:var(--text-soft)" id="g75-showing-count">Đang hiện 75 bài</span>
+      </div>
+
+      <div id="g75-list" class="essay-section" style="margin-top:0"></div>
+    </section>
+
+    <!-- TAB 3: 12 SYNTHESIZED MULTI-PART ESSAYS -->
+    <section id="hub-tab-essays" class="hidden">
+      <div class="cs-tip-box" style="margin-top:0;margin-bottom:16px">
+        <strong>12 Bài tự luận ghép liên hoàn (3–4 ý a, b, c):</strong> Mỗi bài dưới đây gộp 2–3 bài tập định hướng cùng chủ đề thành một bài toán lớn dẫn dắt từng bước đúng chuẩn Câu 2 tự luận trong đề thi cuối kỳ HUST.
+      </div>
+
+      <div class="ge-toolbar">
+        <div class="ge-filters" id="ge-filters">
+          <button class="filter-chip active" data-ge-filter="all">Tất cả (12)</button>
+          <button class="filter-chip" data-ge-filter="ch1">Chương 1 (3)</button>
+          <button class="filter-chip" data-ge-filter="ch23">Chương 2 &amp; 3 (3)</button>
+          <button class="filter-chip" data-ge-filter="ch4">Chương 4 (4)</button>
+          <button class="filter-chip" data-ge-filter="ch5">Chương 5 (1)</button>
+          <button class="filter-chip" data-ge-filter="ch7810">Chương 7, 8, 10 (1)</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--correct)" id="ge-mastered-stat">Đã nắm vững: 0/12</span>
+          <button type="button" id="btn-ge-toggle-all" class="btn btn-outline btn-sm">Hiện tất cả lời giải</button>
+        </div>
+      </div>
+
+      <div id="ge-list" class="essay-section" style="margin-top:0"></div>
+    </section>
+
+    <!-- TAB 3: 75 GUIDED EXERCISES CATALOG & EXAM MATRIX -->
+    <section id="hub-tab-catalog" class="hidden">
+      <div class="ge-toolbar">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.15rem">Danh mục 75 Bài Tập Định Hướng trong Slide TS. Đỗ Phúc Hải</h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-muted)">Các ô tô đỏ là những bài <strong>đã xuất hiện trực tiếp</strong> trong đề mẫu 2025.1, đề cuối kỳ 20241 và đề cuối kỳ 20232.</p>
+        </div>
+        <label class="toggle-pill" style="background:var(--surface);border:1px solid var(--border)">
+          <input type="checkbox" id="cat-only-hot" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Chỉ hiện bài đã ra thi thật</span>
+        </label>
+      </div>
+
+      <div id="catalog-list" class="catalog-chapter-list"></div>
+
+      <section class="cs-card">
+        <div class="cs-card-head">
+          <h3>So sánh Form Đề Thi Thật qua các kỳ (20232 • 20241 • 2025.1)</h3>
+          <span class="badge">Trọng tâm ôn thi</span>
+        </div>
+        <div class="sym-table-wrap" style="box-shadow:none;border:1px solid var(--border)">
+          <table class="sym-table" style="min-width:620px">
+            <thead>
+              <tr>
+                <th>Kỳ thi / Mã đề</th>
+                <th>Cấu trúc điểm</th>
+                <th>Các dạng Bài tập định hướng ra trực tiếp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cuối kỳ 20232</strong><br /><small>Mã đề 11202 (90 phút)</small></td>
+                <td><strong>16 TN (4đ)</strong> + <strong>2 TL (6đ)</strong></td>
+                <td>Đoạn dây thẳng góc $60^\circ$, tụ cầu (2.12), dây góc vuông (4.10), sải cánh máy bay (5.5), mật độ mặt cầu, thế năng 2 điện tích, khối cầu $\rho$ (1.38), điểm $E=0$ (1.11), tự cảm $L$, đinh ốc proton (4.44) + TL Maxwell–Ampere &amp; Bộ lọc vận tốc (4.46).</td>
+              </tr>
+              <tr>
+                <td><strong>Cuối kỳ 20241</strong><br /><small>Mã 11201, 11204, 11206 (90 phút)</small></td>
+                <td><strong>15 TN (6đ)</strong> + <strong>2 TL (4đ)</strong></td>
+                <td>Đồ thị mặt đẳng thế (1.35), mật độ liên kết $\sigma'$ (3.3), dây nửa vòng tròn (1.9), 2 mặt cầu đồng tâm (2.1), dây trụ đặc $H(r)$ (4.23), chu kỳ ion &amp; Lorentz 3D (4.39, 4.42), điện trường xoáy, dòng dịch tụ AC (7.7) + TL Công tĩnh điện / Maxwell–Ampere &amp; Khối phổ ion / Bộ lọc vận tốc.</td>
+              </tr>
+              <tr>
+                <td><strong>Giữa kỳ 2025.1</strong><br /><small>Mã 01 MidDemo (30 phút)</small></td>
+                <td><strong>15 TN (10đ)</strong></td>
+                <td>Mặt cầu kim loại, 2 mặt phẳng $\pm\sigma$, lưỡng cực điện, mômen từ Trái Đất, cân bằng hạt bụi, điểm $E=0$ (1.11), dây trụ đặc $H(r)$ (4.23), nối dây 2 quả cầu, khối cầu $U$ &amp; năng lượng $W_{\text{trong}}$ (1.38, 3.10), điện thế cung tròn &amp; thanh dài, cung dòng điện.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ACTIVE EXAM VIEW -->
+  <main id="exam-active" class="exam-active-layout hidden">
+    <div>
+      <div class="quiz-subbar">
+        <button id="btn-ex-back" class="btn btn-ghost btn-sm">← Chọn đề khác</button>
+        <div class="quiz-meta-badges">
+          <span id="ex-title-badge" class="badge"></span>
+          <span id="ex-mode-badge" class="badge badge-subtle"></span>
+        </div>
+        <button id="btn-ex-submit-top" class="btn btn-primary btn-sm">Nộp bài</button>
+      </div>
+
+      <div id="ex-result-banner" class="exam-result-banner hidden">
+        <div>
+          <span class="badge" id="ex-res-tag">Đã nộp bài</span>
+          <div style="margin-top:8px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <span class="exam-score-big" id="ex-score-10">0.0/10</span>
+            <span style="color:var(--text-muted);font-weight:600" id="ex-score-raw"></span>
+          </div>
+          <div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px" id="ex-res-time"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="btn-ex-retake" class="btn btn-outline btn-sm">↻ Làm lại đề này</button>
+          <button id="btn-ex-home2" class="btn btn-primary btn-sm">Chọn đề khác</button>
+        </div>
+      </div>
+
+      <div class="constants-strip">
+        <strong>Cho biết:</strong> $\pi = 3{,}14;\quad g = 9{,}81\text{ m/s}^2;\quad \varepsilon_0 = 8{,}86\cdot 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2);\quad \mu_0 = 4\pi\cdot 10^{-7}\text{ H/m};\quad e = 1{,}60\cdot 10^{-19}\text{ C}$.
+      </div>
+
+      <h2 id="ex-part1-heading" style="margin:0 0 12px;font-size:1.1rem">PHẦN I — Trắc nghiệm</h2>
+      <div id="ex-q-list" class="exam-q-list"></div>
+
+      <div id="ex-essays-wrap" class="essay-section hidden">
+        <h2 id="ex-part2-heading" style="margin:6px 0 0;font-size:1.1rem">PHẦN II — Tự luận</h2>
+        <div id="ex-essays"></div>
+      </div>
+    </div>
+
+    <aside class="nav-drawer" aria-label="Bảng câu hỏi đề thi">
+      <div class="nav-drawer-head">
+        <h3>Phiếu trả lời</h3>
+        <span style="font-size:0.8rem;color:var(--text-muted)" id="ex-answered-count">0/15</span>
+      </div>
+      <div id="ex-nav-grid" class="nav-grid" style="max-height:none"></div>
+      <div class="nav-drawer-actions">
+        <button id="btn-ex-submit" class="btn btn-primary btn-block">Nộp bài &amp; xem lời giải</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="exams_data.js"></script>
+  <script src="guided_75_part1.js"></script>
+  <script src="guided_75_part2.js"></script>
+  <script src="guided_essays_data.js"></script>
+  <script src="exams.js"></script>
+</body>
+</html>

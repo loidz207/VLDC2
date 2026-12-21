@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay Công thức &amp; Bản đồ Đơn vị — Vật lí Đại cương 2</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="cheatsheet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" style="text-decoration:none" title="Về trang trắc nghiệm">
+        <span class="brand-logo" aria-hidden="true">VL2</span>
+        <span class="brand-text">
+          <strong>Sổ tay Công thức VLDC2</strong>
+          <small>Bản chất • Đối xứng Điện–Từ • Đơn vị SI</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <a href="exams.html" class="btn btn-outline btn-sm nav-link-btn">6 Đề thi</a>
+        <a href="exams.html#all75" class="btn btn-outline btn-sm nav-link-btn">75 BT Định hướng</a>
+        <a href="theory.html" class="btn btn-outline btn-sm nav-link-btn">25 Lý thuyết</a>
+        <a href="index.html" class="btn btn-primary btn-sm nav-link-btn">← 110 câu TN</a>
+        <button id="btn-theme" class="icon-btn" title="Đổi giao diện sáng / tối" aria-label="Đổi giao diện sáng / tối">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container cs-container">
+    <!-- Hero + Tabs -->
+    <section class="cs-hero">
+      <div>
+        <span class="hero-badge">Cheat-sheet tương tác • Chương 1–9</span>
+        <h1>Học hiểu bản chất &amp; <span>tự suy ra mọi công thức</span></h1>
+        <p>Thay vì học thuộc lòng 50 công thức rời rạc, hãy dùng bảng song sinh Điện–Từ, bản đồ đơn vị SI và bộ mô phỏng tụ điện / cuộn dây ngay bên dưới.</p>
+      </div>
+      <div class="cs-search-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="cs-search" type="search" placeholder="Tìm nhanh: Gauss, Wb, xoắn ốc, tụ cầu, Poynting..." autocomplete="off" />
+      </div>
+    </section>
+
+    <nav class="cs-tabs" role="tablist" aria-label="Các mục sổ tay">
+      <button class="cs-tab active" data-tab="map" role="tab">1. Bản đồ 4 bước</button>
+      <button class="cs-tab" data-tab="symmetry" role="tab">2. Song sinh Điện ↔ Từ</button>
+      <button class="cs-tab" data-tab="units" role="tab">3. Bản đồ đơn vị SI</button>
+      <button class="cs-tab" data-tab="machines" role="tab">4. 5 Máy sinh công thức</button>
+      <button class="cs-tab" data-tab="flash" role="tab">5. Tự kiểm tra nhanh</button>
+    </nav>
+
+    <!-- Search Results Overlay (when typing) -->
+    <section id="cs-search-results" class="cs-panel hidden">
+      <div class="cs-panel-head">
+        <h2>Kết quả tìm kiếm</h2>
+        <button id="btn-clear-search" class="btn btn-ghost btn-sm">Xóa tìm kiếm</button>
+      </div>
+      <div id="search-results-grid" class="search-results-grid"></div>
+    </section>
+
+    <!-- TAB 1: BIG PICTURE 4 STEPS -->
+    <section id="tab-map" class="cs-panel">
+      <div class="cs-panel-head">
+        <div>
+          <h2>Cả môn VLDC2 gói gọn trong 1 câu chuyện 4 bước</h2>
+          <p class="cs-sub">Bấm vào từng bước để xem bản chất, câu hỏi cốt lõi và chương tương ứng trong tài liệu.</p>
+        </div>
+      </div>
+
+      <div class="story-flow" id="story-flow"></div>
+
+      <div id="story-detail" class="story-detail"></div>
+
+      <div class="cs-card maxwell-card">
+        <div class="cs-card-head">
+          <h3>Hệ phương trình Maxwell — "Bộ xương sống" nối cả 4 bước</h3>
+          <span class="badge">Chương 7</span>
+        </div>
+        <div class="maxwell-grid">
+          <div class="mx-item">
+            <div class="mx-title">1. O–G cho điện trường</div>
+            <div class="mx-eq">$$\oiint_{(S)} \vec{D}\cdot d\vec{S} = \sum q_i \;\Longleftrightarrow\; \mathrm{div}\,\vec{D} = \rho$$</div>
+            <p>Điện tích tự do là <strong>nguồn</strong> sinh ra đường cảm ứng điện (đi từ $+$ đến $-$).</p>
+          </div>
+          <div class="mx-item">
+            <div class="mx-title">2. O–G cho từ trường</div>
+            <div class="mx-eq">$$\oiint_{(S)} \vec{B}\cdot d\vec{S} = 0 \;\Longleftrightarrow\; \mathrm{div}\,\vec{B} = 0$$</div>
+            <p>Không có đơn cực từ $\Rightarrow$ đường cảm ứng từ luôn <strong>khép kín</strong>.</p>
+          </div>
+          <div class="mx-item">
+            <div class="mx-title">3. Maxwell–Faraday</div>
+            <div class="mx-eq">$$\oint_{(C)} \vec{E}\cdot d\vec{l} = -\iint_{(S)} \frac{\partial \vec{B}}{\partial t}\cdot d\vec{S} \;\Longleftrightarrow\; \mathrm{rot}\,\vec{E} = -\frac{\partial \vec{B}}{\partial t}$$</div>
+            <p><strong>Từ trường biến thiên</strong> sinh ra <strong>điện trường xoáy</strong>.</p>
+          </div>
+          <div class="mx-item">
+            <div class="mx-title">4. Maxwell–Ampere</div>
+            <div class="mx-eq">$$\oint_{(C)} \vec{H}\cdot d\vec{l} = \iint_{(S)} \left(\vec{J} + \frac{\partial \vec{D}}{\partial t}\right)\cdot d\vec{S} \;\Longleftrightarrow\; \mathrm{rot}\,\vec{H} = \vec{J} + \frac{\partial \vec{D}}{\partial t}$$</div>
+            <p>Cả <strong>dòng điện dẫn</strong> và <strong>điện trường biến thiên</strong> đều sinh ra từ trường.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SYMMETRY TABLE -->
+    <section id="tab-symmetry" class="cs-panel hidden">
+      <div class="cs-panel-head">
+        <div>
+          <h2>Bảng song sinh Điện ↔ Từ</h2>
+          <p class="cs-sub">Học thuộc 1 vế, tự suy ra vế còn lại. Bật chế độ <strong>Che để tự kiểm tra</strong> rồi bấm vào từng ô để lật đáp án!</p>
+        </div>
+        <div class="sym-controls">
+          <button class="filter-chip active" data-mask="none">Hiện cả hai</button>
+          <button class="filter-chip" data-mask="elec">Che vế Điện</button>
+          <button class="filter-chip" data-mask="mag">Che vế Từ</button>
+        </div>
+      </div>
+
+      <div class="sym-table-wrap">
+        <table class="sym-table">
+          <thead>
+            <tr>
+              <th>Khái niệm</th>
+              <th class="col-elec">Điện (Chương 1–3)</th>
+              <th class="col-mag">Từ (Chương 4–6)</th>
+            </tr>
+          </thead>
+          <tbody id="sym-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="cs-tip-box">
+        <strong>Mẹo nhớ nhanh vị trí $\varepsilon_0$ và $\mu_0$:</strong>
+        Trong công thức điện, $\varepsilon_0$ nằm ở <strong>mẫu</strong> (hoặc nhân $E^2$); trong công thức từ, $\mu_0$ nằm ở <strong>tử</strong> (hoặc nhân $H^2$, chia $B^2$).
+        Hằng số liên kết: $c = \dfrac{1}{\sqrt{\varepsilon_0\mu_0}} \approx 3\cdot 10^8\text{ m/s}$, với $\varepsilon_0 \approx 8{,}86\cdot 10^{-12}\text{ F/m}$ và $\mu_0 = 4\pi\cdot 10^{-7}\text{ H/m}$.
+      </div>
+    </section>
+
+    <!-- TAB 3: UNIT MAP -->
+    <section id="tab-units" class="cs-panel hidden">
+      <div class="cs-panel-head">
+        <div>
+          <h2>Bản đồ liên hệ các đơn vị SI (bấm để truy nguồn)</h2>
+          <p class="cs-sub">Chọn bất kỳ đại lượng nào bên dưới để xem đơn vị tương đương, công thức gốc sinh ra nó và các đại lượng liên quan trực tiếp.</p>
+        </div>
+      </div>
+
+      <div class="unit-layout">
+        <div class="unit-groups">
+          <div class="unit-group">
+            <h3 class="ug-title ug-elec">Nhóm Điện (gốc: $\text{V}$, $\text{C}$, $\text{m}$)</h3>
+            <div class="unit-chips" id="unit-chips-elec"></div>
+          </div>
+          <div class="unit-group">
+            <h3 class="ug-title ug-mag">Nhóm Từ (gốc: $\text{A}$, $\text{Wb}$, $\text{m}$)</h3>
+            <div class="unit-chips" id="unit-chips-mag"></div>
+          </div>
+          <div class="unit-group">
+            <h3 class="ug-title ug-wave">Nhóm Năng lượng, Dòng &amp; Sóng</h3>
+            <div class="unit-chips" id="unit-chips-wave"></div>
+          </div>
+        </div>
+
+        <aside id="unit-inspector" class="unit-inspector"></aside>
+      </div>
+
+      <!-- Same-unit pairs + Traps -->
+      <div class="unit-bottom-grid">
+        <div class="cs-card">
+          <h3>Nhóm đại lượng CÙNG ĐƠN VỊ (mẹo nhớ siêu tốc)</h3>
+          <ul class="clean-list">
+            <li><strong>$\vec{D},\; \vec{P},\; \sigma,\; \sigma'$</strong> đều có đơn vị <strong>$\text{C/m}^2$</strong> (điện tích trên diện tích).</li>
+            <li><strong>$\vec{H},\; \vec{J}$ (từ độ)</strong> đều có đơn vị <strong>$\text{A/m}$</strong> (cường độ dòng trên mét).</li>
+            <li><strong>$\vec{j}_{\text{dẫn}},\; \vec{j}_{\text{dịch}}$</strong> đều có đơn vị <strong>$\text{A/m}^2$</strong>.</li>
+            <li><strong>$w_e,\; w_m,\; w$</strong> đều có đơn vị <strong>$\text{J/m}^3 = \text{N/m}^2$</strong> (mật độ năng lượng = áp suất sóng!).</li>
+            <li><strong>$V,\; U,\; \mathcal{E}_c,\; \mathcal{E}_{tc}$</strong> đều có đơn vị <strong>$\text{V} = \text{J/C}$</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="cs-card trap-card">
+          <h3>⚠️ Bẫy ký hiệu dễ nhầm nhất trong VLDC2</h3>
+          <ul class="clean-list">
+            <li><strong>$\sigma$</strong>: ở Ch.1–3 là <em>mật độ điện mặt</em> ($\text{C/m}^2$), ở Ch.4 &amp; 7 là <em>điện dẫn suất</em> ($(\Omega\cdot\text{m})^{-1}$).</li>
+            <li><strong>$H$</strong>: chữ nghiêng $H$ là <em>cường độ từ trường</em> ($\text{A/m}$), chữ đứng $\text{H}$ là đơn vị <em>Henry</em>.</li>
+            <li><strong>$J$</strong>: $\vec{j}$ là <em>mật độ dòng điện</em> ($\text{A/m}^2$), còn $\vec{J}$ ở Ch.6 là <em>từ độ</em> ($\text{A/m}$).</li>
+            <li><strong>$\varepsilon$</strong> (hằng số điện môi, không đơn vị) $\neq$ <strong>$\mathcal{E} / \xi$</strong> (suất điện động, $\text{V}$).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 5 FORMULA MACHINES -->
+    <section id="tab-machines" class="cs-panel hidden">
+      <div class="cs-panel-head">
+        <div>
+          <h2>5 "Máy sinh công thức" bao trùm toàn bộ bài tập</h2>
+          <p class="cs-sub">Chỉ cần thuộc 5 quy trình gốc, mọi bài tập từ Ch.1 đến Ch.9 đều tự suy ra được.</p>
+        </div>
+      </div>
+
+      <!-- Machine 1: Geometry picker -->
+      <div class="cs-card machine-card">
+        <div class="cs-card-head">
+          <h3>Máy 1 — Đối xứng hình học (tự ra $E, D, B, H$)</h3>
+          <span class="badge">Ch.1 &amp; Ch.4</span>
+        </div>
+        <div class="geo-pills" id="geo-pills"></div>
+        <div id="geo-detail" class="geo-detail"></div>
+      </div>
+
+      <!-- Machine 2 & 3: Pipelines -->
+      <div class="machine-two-col">
+        <div class="cs-card machine-card">
+          <div class="cs-card-head">
+            <h3>Máy 2 — Tụ điện: $E \to U \to C \to W_e$</h3>
+            <span class="badge">Ch.2</span>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pl-step"><span>1</span>Tìm $E$ bằng định lý Gauss ($\oiint \vec{D}\cdot d\vec{S} = Q$).</div>
+            <div class="pl-step"><span>2</span>Tích phân $U = \int E\,dr$ giữa 2 bản.</div>
+            <div class="pl-step"><span>3</span>Lấy tỉ số $C = Q / U$ (mất $Q$!).</div>
+            <div class="pl-step"><span>4</span>Năng lượng $W_e = \frac{1}{2}QU = \frac{1}{2}CU^2 = \frac{Q^2}{2C}$.</div>
+          </div>
+          <table class="mini-table">
+            <tr><th>Loại tụ</th><th>Công thức $C$</th></tr>
+            <tr><td>Phẳng</td><td>$C = \dfrac{\varepsilon\varepsilon_0 S}{d}$</td></tr>
+            <tr><td>Cầu</td><td>$C = \dfrac{4\pi\varepsilon\varepsilon_0 R_1 R_2}{R_2 - R_1}$</td></tr>
+            <tr><td>Trụ</td><td>$C = \dfrac{2\pi\varepsilon\varepsilon_0 l}{\ln(R_2 / R_1)}$</td></tr>
+            <tr><td>Quả cầu cô lập</td><td>$C = 4\pi\varepsilon\varepsilon_0 R$</td></tr>
+          </table>
+        </div>
+
+        <div class="cs-card machine-card">
+          <div class="cs-card-head">
+            <h3>Máy 3 — Tự cảm: $B \to \Phi_m \to L \to W_m$</h3>
+            <span class="badge">Ch.5</span>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pl-step"><span>1</span>Tìm $B$ bằng định lý Ampere ($\oint \vec{H}\cdot d\vec{l} = \sum I$).</div>
+            <div class="pl-step"><span>2</span>Tính từ thông toàn phần $\Phi_m = N \cdot B S$.</div>
+            <div class="pl-step"><span>3</span>Lấy tỉ số $L = \Phi_m / I$ (mất $I$!).</div>
+            <div class="pl-step"><span>4</span>Năng lượng $W_m = \frac{1}{2}LI^2$, $\mathcal{E}_{tc} = -L\frac{dI}{dt}$.</div>
+          </div>
+          <table class="mini-table">
+            <tr><th>Đại lượng</th><th>Công thức solenoid</th></tr>
+            <tr><td>Từ trường</td><td>$B = \mu_0\mu \dfrac{N}{l} I = \mu_0\mu n_0 I$</td></tr>
+            <tr><td>Độ tự cảm</td><td>$L = \mu_0\mu \dfrac{N^2 S}{l} = \mu_0\mu n_0^2 V$</td></tr>
+            <tr><td>Mật độ NL</td><td>$w_m = \frac{1}{2}\mu_0\mu n_0^2 I^2 = \frac{B^2}{2\mu_0\mu}$</td></tr>
+            <tr><td>Thanh cắt từ</td><td>$|\mathcal{E}_c| = B l v \sin\alpha$</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Capacitor / Inductor Simulator -->
+      <div class="cs-card machine-card">
+        <div class="cs-card-head">
+          <h3>Mẹo ăn trọn điểm trắc nghiệm: Ngắt nguồn vs Nối nguồn</h3>
+          <span class="badge">Tương tác</span>
+        </div>
+        <div class="sim-controls">
+          <div class="sim-group">
+            <span class="sim-label">Trạng thái nguồn:</span>
+            <button class="filter-chip active" data-sim-source="disconnected">Ngắt khỏi nguồn (Q = const)</button>
+            <button class="filter-chip" data-sim-source="connected">Vẫn nối nguồn (U = const)</button>
+          </div>
+          <div class="sim-group">
+            <span class="sim-label">Thao tác trên tụ phẳng:</span>
+            <button class="filter-chip active" data-sim-action="dielectric">Đưa điện môi $\varepsilon$ vào</button>
+            <button class="filter-chip" data-sim-action="increase-d">Kéo xa 2 bản ($d \uparrow$)</button>
+            <button class="filter-chip" data-sim-action="decrease-d">Đưa gần 2 bản ($d \downarrow$)</button>
+          </div>
+        </div>
+        <div id="sim-output" class="sim-output"></div>
+      </div>
+
+      <!-- Machine 4 & 5 -->
+      <div class="machine-two-col">
+        <div class="cs-card machine-card">
+          <div class="cs-card-head">
+            <h3>Máy 4 — Chuyển động hạt điện tích</h3>
+            <span class="badge">Ch.1 &amp; Ch.4</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Trong $\vec{E}$ đều:</strong> lực $\vec{F} = q\vec{E}$, gia tốc $a = \dfrac{|q|E}{m}$ (chuyển động thẳng biến đổi đều / parabol).</li>
+            <li><strong>Trong $\vec{B}$ đều ($\vec{v} \perp \vec{B}$):</strong> $F_L = |q|vB = \dfrac{mv^2}{R}$:
+              $$R = \frac{mv}{|q|B},\quad \omega = \frac{|q|B}{m},\quad T = \frac{2\pi m}{|q|B}$$
+            </li>
+            <li><strong>Hợp góc $\alpha$ ($\vec{v}, \vec{B}$):</strong> quỹ đạo đinh ốc:
+              $$R = \frac{mv\sin\alpha}{|q|B},\quad h = v_\parallel T = \frac{2\pi mv\cos\alpha}{|q|B}$$
+            </li>
+            <li><strong>Cả $\vec{E}$ và $\vec{B}$ (đi thẳng đều):</strong> $qE = qvB \implies v = \dfrac{E}{B}$.</li>
+          </ul>
+        </div>
+
+        <div class="cs-card machine-card">
+          <div class="cs-card-head">
+            <h3>Máy 5 — Dao động &amp; Sóng điện từ</h3>
+            <span class="badge">Ch.8 &amp; Ch.9</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Mạch $LC$ lý tưởng:</strong> $\omega_0 = \dfrac{1}{\sqrt{LC}},\; T = 2\pi\sqrt{LC},\; W = \dfrac{q_0^2}{2C} = \dfrac{LI_0^2}{2}$.</li>
+            <li><strong>Tắt dần ($RLC$):</strong> $\beta = \dfrac{R}{2L},\; \omega = \sqrt{\omega_0^2 - \beta^2}$, dao động khi $R < 2\sqrt{\dfrac{L}{C}}$, giảm lượng loga $\delta = \beta T$.</li>
+            <li><strong>Cưỡng bức:</strong> $I_0 = \dfrac{\xi_0}{\sqrt{R^2 + \left(\Omega L - \frac{1}{\Omega C}\right)^2}}$, cộng hưởng khi $\Omega = \omega_0$.</li>
+            <li><strong>Sóng điện từ phẳng đơn sắc:</strong>
+              $$v = \frac{c}{\sqrt{\varepsilon\mu}},\quad \sqrt{\varepsilon_0\varepsilon}\,E = \sqrt{\mu_0\mu}\,H$$
+              $$w = \varepsilon_0\varepsilon E^2 = \mu_0\mu H^2,\quad \vec{P} = \vec{E}\times\vec{H},\quad p = (1+k)w$$
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MINI FLASH QUIZ -->
+    <section id="tab-flash" class="cs-panel hidden">
+      <div class="cs-panel-head">
+        <div>
+          <h2>Tự kiểm tra nhanh: Đơn vị &amp; Công thức gốc</h2>
+          <p class="cs-sub">12 câu phản xạ nhanh giúp nhớ chắc mối liên hệ đơn vị và bẫy trắc nghiệm trước khi làm trọn bộ 110 câu.</p>
+        </div>
+        <button id="btn-flash-reset" class="btn btn-outline btn-sm">↻ Trộn &amp; làm lại</button>
+      </div>
+
+      <div class="flash-score-bar">
+        <span>Tiến độ: <strong id="flash-done">0/12</strong></span>
+        <span class="text-correct">Đúng: <strong id="flash-ok">0</strong></span>
+        <span class="text-wrong">Sai: <strong id="flash-bad">0</strong></span>
+      </div>
+
+      <div id="flash-grid" class="flash-grid"></div>
+    </section>
+  </main>
+
+  <script src="cheatsheet.js"></script>
+</body>
+</html>

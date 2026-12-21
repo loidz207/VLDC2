@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc nghiệm Vật lí Đại cương 2 — 110 câu theo chương</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button id="btn-brand" class="brand" title="Về trang chủ">
+          <span class="brand-logo" aria-hidden="true">VL2</span>
+          <span class="brand-text">
+            <strong>Vật lí Đại cương 2</strong>
+            <small>110 câu trắc nghiệm • ĐHBK Hà Nội</small>
+          </span>
+        </button>
+
+        <div class="topbar-actions">
+          <a href="exams.html" class="btn btn-primary btn-sm nav-link-btn" title="Bộ 6 đề thi thử PH1120 (20232, 20241, 2025.1 & Mở rộng)">
+            6 Đề thi thử
+          </a>
+          <a href="exams.html#all75" class="btn btn-outline btn-sm nav-link-btn" title="Trọn bộ 75 bài tập tự luận định hướng gốc từ slide các chương">
+            75 BT Định hướng
+          </a>
+          <a href="theory.html" class="btn btn-outline btn-sm nav-link-btn" title="25 câu hỏi tự luận lý thuyết (2025.1 - CLB HTHT)">
+            25 Lý thuyết
+          </a>
+          <a href="cheatsheet.html" class="btn btn-outline btn-sm nav-link-btn" title="Mở sổ tay công thức & bản đồ đơn vị">
+            Sổ tay
+          </a>
+
+          <div id="quiz-header-stats" class="header-stats hidden">
+            <span class="stat-chip stat-correct" title="Số câu đúng">
+              <span class="dot"></span><span id="hdr-correct">0</span>
+            </span>
+            <span class="stat-chip stat-wrong" title="Số câu sai">
+              <span class="dot"></span><span id="hdr-wrong">0</span>
+            </span>
+          </div>
+
+          <button id="btn-open-nav" class="icon-btn hidden" title="Danh sách câu hỏi" aria-label="Danh sách câu hỏi">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+              <rect x="15" y="3" width="6" height="6" rx="1"></rect>
+              <rect x="3" y="15" width="6" height="6" rx="1"></rect>
+              <rect x="15" y="15" width="6" height="6" rx="1"></rect>
+            </svg>
+          </button>
+
+          <button id="btn-theme" class="icon-btn" title="Đổi giao diện sáng / tối" aria-label="Đổi giao diện sáng / tối">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-progress-bar" class="progress-rail hidden">
+        <div id="quiz-progress-fill" class="progress-rail-fill"></div>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="container view">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="hero-badge">Tổng hợp từ CLB Hỗ trợ Học tập Bách Khoa</span>
+          <h1>Ôn tập Trắc nghiệm<br /><span>Vật lí Đại cương 2</span></h1>
+          <p>
+            Đầy đủ 110 câu hỏi trắc nghiệm từ Chương 1 đến Chương 6, hiện đáp án ngay khi chọn,
+            hỗ trợ đảo câu hỏi &amp; đảo đáp án thông minh, lưu tiến độ tự động.
+          </p>
+        </div>
+
+        <div class="hero-stats-card">
+          <div class="stat-block">
+            <span class="stat-value" id="home-done">0/110</span>
+            <span class="stat-label">Đã làm</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value text-correct" id="home-correct">0</span>
+            <span class="stat-label">Đúng</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value text-wrong" id="home-wrong">0</span>
+            <span class="stat-label">Sai</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-value" id="home-accuracy">—</span>
+            <span class="stat-label">Chính xác</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Bar -->
+      <section class="settings-bar">
+        <label class="toggle-pill">
+          <input type="checkbox" id="opt-shuffle-questions" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Đảo câu hỏi</span>
+        </label>
+
+        <label class="toggle-pill" title="Tự động giữ nguyên thứ tự cho các câu có tham chiếu như 'A, B, C đều đúng'">
+          <input type="checkbox" id="opt-shuffle-options" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Đảo đáp án</span>
+        </label>
+
+        <label class="toggle-pill">
+          <input type="checkbox" id="opt-auto-next" />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Tự chuyển câu (khi đúng)</span>
+        </label>
+
+        <div class="settings-spacer"></div>
+
+        <button id="btn-reset-all" class="btn btn-ghost btn-sm">Đặt lại tiến độ</button>
+      </section>
+
+      <!-- All Chapters CTA -->
+      <section class="all-banner">
+        <div class="all-banner-info">
+          <h2>Làm tổng hợp tất cả các chương</h2>
+          <p>Luyện trọn bộ 110 câu (Chương 1 – 6) hoặc ôn riêng các câu đã làm sai.</p>
+        </div>
+        <div class="all-banner-actions">
+          <button id="btn-practice-wrong-all" class="btn btn-outline hidden">Ôn lại câu sai (<span id="wrong-all-count">0</span>)</button>
+          <button id="btn-start-all" class="btn btn-primary">Bắt đầu 110 câu →</button>
+        </div>
+      </section>
+
+      <!-- Chapter Grid -->
+      <section>
+        <div class="section-head">
+          <h2>Chọn chương luyện tập</h2>
+          <span class="section-hint">Chương 7, 8, 9 trong tài liệu không có phần câu hỏi trắc nghiệm</span>
+        </div>
+        <div id="chapter-grid" class="chapter-grid"></div>
+      </section>
+
+      <footer class="home-footer">
+        <p>Nguồn câu hỏi &amp; đáp án: <em>Tài liệu Vật lí Đại cương 2</em> — CLB Hỗ trợ Học tập Bách Khoa (bản in lần thứ hai, tháng 1/2026). Một số câu có sai khác giữa bảng đáp án gốc và vật lý chuẩn được đính kèm ghi chú ngay sau khi bạn chọn đáp án.</p>
+      </footer>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <main id="view-quiz" class="quiz-layout view hidden">
+      <div class="quiz-main">
+        <div class="quiz-subbar">
+          <button id="btn-back-home" class="btn btn-ghost btn-sm">← Chọn chương</button>
+          <div class="quiz-meta-badges">
+            <span id="quiz-chapter-badge" class="badge"></span>
+            <span id="quiz-shuffle-badge" class="badge badge-subtle hidden">Đã trộn</span>
+          </div>
+          <div class="quiz-subbar-right">
+            <button id="btn-reshuffle" class="btn btn-ghost btn-sm" title="Trộn lại thứ tự câu và đáp án">
+              ↻ Trộn lại
+            </button>
+          </div>
+        </div>
+
+        <article id="question-card" class="question-card">
+          <div class="q-header">
+            <span class="q-index" id="q-index">Câu 1 / 20</span>
+            <span class="q-origin" id="q-origin">Câu gốc #1</span>
+          </div>
+
+          <div class="q-body">
+            <div id="q-text" class="q-text"></div>
+            <div id="q-diagram" class="q-diagram hidden"></div>
+          </div>
+
+          <div id="q-options" class="q-options"></div>
+
+          <div id="q-feedback" class="q-feedback hidden">
+            <div id="q-feedback-title" class="q-feedback-title"></div>
+            <div id="q-feedback-exp" class="q-feedback-exp"></div>
+            <div id="q-feedback-note" class="q-feedback-note hidden"></div>
+          </div>
+
+          <div class="q-footer">
+            <button id="btn-prev" class="btn btn-outline">← Câu trước</button>
+            <button id="btn-retry-one" class="btn btn-ghost btn-sm hidden">Chọn lại</button>
+            <button id="btn-next" class="btn btn-primary">Câu tiếp →</button>
+          </div>
+        </article>
+
+        <div class="keyboard-hint">
+          <span>Phím tắt:</span>
+          <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án •
+          <kbd>←</kbd> <kbd>→</kbd> / <kbd>Enter</kbd> chuyển câu
+        </div>
+      </div>
+
+      <!-- Navigator Sidebar -->
+      <aside id="nav-drawer" class="nav-drawer" aria-label="Danh sách câu hỏi">
+        <div class="nav-drawer-head">
+          <h3>Danh sách câu hỏi</h3>
+          <button id="btn-close-nav" class="icon-btn mobile-only" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="nav-filters">
+          <button class="filter-chip active" data-filter="all">Tất cả</button>
+          <button class="filter-chip" data-filter="unanswered">Chưa làm</button>
+          <button class="filter-chip" data-filter="correct">Đúng</button>
+          <button class="filter-chip" data-filter="wrong">Sai</button>
+        </div>
+
+        <div id="nav-grid" class="nav-grid"></div>
+
+        <div class="nav-legend">
+          <span><i class="lg lg-current"></i>Hiện tại</span>
+          <span><i class="lg lg-correct"></i>Đúng</span>
+          <span><i class="lg lg-wrong"></i>Sai</span>
+          <span><i class="lg lg-idle"></i>Chưa làm</span>
+        </div>
+
+        <div class="nav-drawer-actions">
+          <button id="btn-finish-quiz" class="btn btn-primary btn-block">Xem kết quả</button>
+          <button id="btn-reset-session" class="btn btn-ghost btn-sm btn-block">Làm lại bộ này</button>
+        </div>
+      </aside>
+      <div id="nav-backdrop" class="nav-backdrop hidden"></div>
+    </main>
+
+    <!-- SUMMARY VIEW -->
+    <main id="view-summary" class="container view hidden">
+      <section class="summary-card">
+        <div class="summary-top">
+          <div class="score-ring-wrap">
+            <svg viewBox="0 0 120 120" class="score-ring">
+              <circle cx="60" cy="60" r="52" class="ring-bg" />
+              <circle cx="60" cy="60" r="52" class="ring-fg" id="summary-ring-fg" />
+            </svg>
+            <div class="score-ring-text">
+              <strong id="summary-percent">0%</strong>
+              <span>chính xác</span>
+            </div>
+          </div>
+
+          <div class="summary-info">
+            <span class="badge" id="summary-chapter-badge"></span>
+            <h2 id="summary-headline">Hoàn thành bài luyện tập!</h2>
+            <p id="summary-sub">Bạn đã trả lời <strong id="summary-answered">0/0</strong> câu.</p>
+
+            <div class="summary-kpis">
+              <div class="kpi kpi-correct"><strong id="summary-correct">0</strong><span>Đúng</span></div>
+              <div class="kpi kpi-wrong"><strong id="summary-wrong">0</strong><span>Sai</span></div>
+              <div class="kpi kpi-skip"><strong id="summary-skip">0</strong><span>Chưa làm</span></div>
+            </div>
+
+            <div class="summary-actions">
+              <button id="btn-retry-wrong" class="btn btn-primary hidden">Làm lại câu sai (<span id="summary-wrong-btn">0</span>)</button>
+              <button id="btn-restart-shuffled" class="btn btn-outline">↻ Trộn &amp; làm lại</button>
+              <button id="btn-summary-home" class="btn btn-ghost">← Về danh sách chương</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="summary-breakdown-wrap" class="summary-breakdown hidden">
+          <h3>Kết quả theo từng chương</h3>
+          <div id="summary-breakdown" class="breakdown-list"></div>
+        </div>
+      </section>
+
+      <section class="review-section">
+        <div class="review-head">
+          <h3>Xem lại đáp án</h3>
+          <div class="review-tabs">
+            <button class="filter-chip active" data-review="all">Tất cả</button>
+            <button class="filter-chip" data-review="wrong">Chỉ câu sai</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
