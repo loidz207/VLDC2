@@ -4,6 +4,7 @@
 
   const chapters = window.QUIZ_CHAPTERS || [];
   const allQuestions = window.QUIZ_QUESTIONS || [];
+  const illustrations = window.QUIZ_ILLUSTRATIONS || {};
   const questionById = new Map(allQuestions.map(q => [q.id, q]));
 
   // ===== State =====
@@ -13,6 +14,7 @@
       shuffleQuestions: false,
       shuffleOptions: false,
       autoNext: false,
+      showIllustrations: true,
       theme: "light"
     }
   };
@@ -127,6 +129,9 @@
     el("opt-shuffle-questions").checked = state.settings.shuffleQuestions;
     el("opt-shuffle-options").checked = state.settings.shuffleOptions;
     el("opt-auto-next").checked = state.settings.autoNext;
+    if (el("opt-show-illustrations")) {
+      el("opt-show-illustrations").checked = state.settings.showIllustrations !== false;
+    }
 
     // Overall stats
     let done = 0, correct = 0, wrong = 0;
@@ -322,10 +327,31 @@
     const qText = el("q-text");
     qText.innerHTML = escapeHtml(q.question);
 
-    // Diagram
+    // Diagram (mandatory exam figure OR optional visual illustration)
     const diag = el("q-diagram");
+    const illust = illustrations[q.id];
+    const showIllust = state.settings.showIllustrations !== false;
+
+    const btnIllust = el("btn-toggle-illust");
+    if (btnIllust) {
+      btnIllust.textContent = showIllust ? "🖼 Hình minh họa: Bật" : "🖼 Hình minh họa: Tắt";
+      btnIllust.classList.toggle("is-illust-on", showIllust);
+    }
+
     if (q.diagram) {
-      diag.innerHTML = q.diagram;
+      diag.innerHTML = `
+        <div class="q-diagram-inner">
+          <span class="q-diagram-badge is-exam">Hình đề bài</span>
+          ${q.diagram}
+        </div>`;
+      diag.classList.remove("hidden");
+    } else if (illust && showIllust) {
+      diag.innerHTML = `
+        <div class="q-diagram-inner">
+          <span class="q-diagram-badge">Minh họa trực quan</span>
+          ${illust.svg}
+          <div class="q-diagram-caption">${escapeHtml(illust.caption)}</div>
+        </div>`;
       diag.classList.remove("hidden");
     } else {
       diag.innerHTML = "";
@@ -645,12 +671,19 @@
         st === "correct" ? "var(--correct)" :
         st === "wrong" ? "var(--wrong)" : "var(--text-soft)";
 
+      const reviewIllust = q.diagram
+        ? `<div class="review-diagram">${q.diagram}</div>`
+        : (state.settings.showIllustrations !== false && illustrations[q.id]
+            ? `<div class="review-diagram">${illustrations[q.id].svg}</div>`
+            : "");
+
       card.innerHTML = `
         <div class="review-card-head">
           <span>Câu gốc #${q.id}${ch ? " • " + ch.title : ""}</span>
           <strong style="color:${badgeColor}">${badgeText}</strong>
         </div>
         <div class="review-q">${escapeHtml(q.question)}</div>
+        ${reviewIllust}
         <div class="review-answers">
           <div style="color:var(--correct)">
             <strong>Đáp án đúng (${LETTERS[dispCorrect]}):</strong> ${escapeHtml(q.options[q.answer])}
@@ -706,6 +739,19 @@
       state.settings.autoNext = e.target.checked;
       saveState();
     });
+    if (el("opt-show-illustrations")) {
+      el("opt-show-illustrations").addEventListener("change", e => {
+        state.settings.showIllustrations = e.target.checked;
+        saveState();
+      });
+    }
+    if (el("btn-toggle-illust")) {
+      el("btn-toggle-illust").addEventListener("click", () => {
+        state.settings.showIllustrations = state.settings.showIllustrations === false;
+        saveState();
+        renderQuestion();
+      });
+    }
 
     el("btn-reset-all").addEventListener("click", () => {
       if (!confirm("Đặt lại toàn bộ tiến độ làm bài của cả 110 câu?")) return;

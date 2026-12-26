@@ -141,6 +141,12 @@
           <span class="toggle-label">Tự chuyển câu (khi đúng)</span>
         </label>
 
+        <label class="toggle-pill" title="Hiển thị hình vẽ SVG minh họa trực quan cho các câu ví dụ vật lý">
+          <input type="checkbox" id="opt-show-illustrations" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Hình minh họa</span>
+        </label>
+
         <div class="settings-spacer"></div>
 
         <button id="btn-reset-all" class="btn btn-ghost btn-sm">Đặt lại tiến độ</button>
@@ -182,6 +188,9 @@
             <span id="quiz-shuffle-badge" class="badge badge-subtle hidden">Đã trộn</span>
           </div>
           <div class="quiz-subbar-right">
+            <button id="btn-toggle-illust" class="btn btn-ghost btn-sm" title="Bật / tắt hình vẽ minh họa trực quan">
+              🖼 Hình minh họa: Bật
+            </button>
             <button id="btn-reshuffle" class="btn btn-ghost btn-sm" title="Trộn lại thứ tự câu và đáp án">
               ↻ Trộn lại
             </button>
@@ -306,6 +315,7 @@
   </div>
 
   <script src="questions.js"></script>
+  <script src="quiz_diagrams.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

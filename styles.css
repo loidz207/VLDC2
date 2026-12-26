@@ -1238,3 +1238,59 @@ kbd {
   .q-footer { flex-wrap: wrap; }
   .q-footer .btn-primary { margin-left: auto; }
 }
+
+/* ===== Visual Illustrations for 110 MCQs ===== */
+.q-diagram-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px dashed var(--border-strong);
+}
+
+.q-diagram-badge {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.q-diagram-badge.is-exam {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.q-diagram-caption {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.review-diagram {
+  display: flex;
+  justify-content: center;
+  padding: 8px 10px;
+  margin: 8px 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+}
+
+.review-diagram .question-svg {
+  max-width: 280px !important;
+}
+
+#btn-toggle-illust.is-illust-on {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
